@@ -2,7 +2,7 @@ package portfolio.pp.controllers;
 
 import portfolio.pp.repos.ProjectRepo;
 
-import org.springframework.web.bind.annotation.CrossOrigin;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,11 +29,8 @@ public class ProjectController {
     
     @GetMapping("/test-403")
     public void view403(HttpServletResponse response) throws java.io.IOException {
-    // This tells the container "an error happened," 
-    // which triggers the automatic search for error page.
-    response.sendError(HttpServletResponse.SC_FORBIDDEN);
-}
-}
+        response.sendError(HttpServletResponse.SC_FORBIDDEN);
+    }
 
     @GetMapping("/ranked")
     public List<Map<String, Object>> getRankedProjects() {

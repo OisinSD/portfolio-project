@@ -11,6 +11,8 @@ import SkillsSection from './components/SkillsSection';
 import Starfield from './components/Starfield';
 import { fetchPortfolioContent, getApiUrl, recordProjectView } from './api/portfolioApi';
 
+import Home from './pages/Home.jsx'
+
 function App() {
   const [projects, setProjects] = useState([]);
   const [skills, setSkills] = useState([]);

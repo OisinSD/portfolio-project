@@ -35,6 +35,8 @@ public class ProjectController {
                     "projectName", project.getProjectName(),
                     "slug", project.getSlug(),
                     "internalEndpoint", project.getInternalEndpoint(),
+                    "description", project.getDescription(),
+                    "repositoryUrl", project.getRepositoryUrl(),
                     "viewCount", result.getViewCount()
                 );
             })

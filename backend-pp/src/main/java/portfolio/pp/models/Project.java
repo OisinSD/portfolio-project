@@ -30,6 +30,9 @@ public class Project {
     @Column(name = "repository_url", columnDefinition="TEXT")
     private String repositoryUrl;
 
+    @Column(columnDefinition="TEXT")
+    private String description;
+
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProjectScreenShot> screenshots = new ArrayList<>();
     

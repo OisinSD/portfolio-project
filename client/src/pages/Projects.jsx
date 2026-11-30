@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 
 function ProductCard() {
   const [projects, setProjects] = useState([]);
-  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -20,7 +19,6 @@ function ProductCard() {
         })
       .catch((error) => {
         console.error('Error fetching projects:', error);
-        setError(error.message);
         setLoading(false);
       });
     }, []);// Empty array ensures this runs once when the component mounts

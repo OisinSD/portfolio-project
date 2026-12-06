@@ -5,10 +5,13 @@ function AboutSection() {
     <section className="profile-section about-section" id="about">
       <SectionHeading>About Me</SectionHeading>
       <p className="about-copy">
-        I’m a Software Engineer Apprentice in Google Search SRE and a first-class Computer Science
-        graduate with a background in business operations. I work on systems that classify and
-        prioritise Google Search traffic, including AI Mode, through configuration validation,
-        internal tooling and testing for C++ data pipelines.
+        I'm a Software Engineer Apprentice at Google,
+        working on the Google Search SRE team.
+        I hold a first-class degree in Computer Science and a degree in Business and Management.
+        My work focuses on building, testing and improving Search infrastructure,
+        including traffic classification and prioritisation, Python-based developer tooling,
+        C++ data pipeline testing and automation using AI.
+        My contributions support systems processing millions of Search queries daily.
       </p>
     </section>
   );

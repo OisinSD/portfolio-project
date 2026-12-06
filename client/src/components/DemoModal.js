@@ -1,4 +1,4 @@
-function DemoModal({ apiUrl, project, analyticsError, onClose }) {
+function DemoModal({ project, analyticsError, onClose }) {
   return (
     <div className="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-title">
       <button className="modal-backdrop" type="button" aria-label="Close demo" onClick={onClose} />
@@ -15,7 +15,7 @@ function DemoModal({ apiUrl, project, analyticsError, onClose }) {
         )}
         <iframe
           title={`${project.projectName} demo`}
-          src={`${apiUrl}/api/proxy/${encodeURIComponent(project.slug)}`}
+          src={project.internalEndpoint}
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
         />
       </div>

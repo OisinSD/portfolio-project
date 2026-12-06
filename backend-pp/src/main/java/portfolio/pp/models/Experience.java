@@ -38,6 +38,9 @@ public class Experience {
     @Column(nullable = false, length = 150)
     private String organization;
 
+    @Column(name = "logo_url", columnDefinition = "TEXT")
+    private String logoUrl;
+
     @Column(nullable = false, length = 150)
     private String location;
 

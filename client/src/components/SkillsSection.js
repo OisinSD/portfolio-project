@@ -1,4 +1,5 @@
 import SectionHeading from './SectionHeading';
+import BrandLogo from './BrandLogo';
 
 function SkillsSection({ skills, loading }) {
   return (
@@ -13,6 +14,7 @@ function SkillsSection({ skills, loading }) {
         <ul className="skill-list">
           {skills.map((skill) => (
             <li key={skill.id} title={skill.narrative}>
+              <BrandLogo logoUrl={skill.logoUrl} label={skill.name} className="skill-logo" />
               {skill.name}
             </li>
           ))}

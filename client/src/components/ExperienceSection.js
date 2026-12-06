@@ -1,4 +1,5 @@
 import SectionHeading from './SectionHeading';
+import BrandLogo from './BrandLogo';
 
 function formatMonth(value) {
   if (!value) return '';
@@ -28,10 +29,20 @@ function ExperienceSection({ experiences, loading }) {
               >
                 <span className="experience-dot" aria-hidden="true" />
                 <div className="experience-card">
-                  <p className="experience-dates">{dateRange}</p>
-                  <h3>{item.roleTitle}</h3>
-                  <p className="experience-organisation">{item.organization}</p>
-                  <p className="experience-location">{item.location}</p>
+                  <div className="experience-heading">
+                    <BrandLogo
+                      logoUrl={item.logoUrl}
+                      label={item.organization}
+                      className="experience-logo"
+                      fallback
+                    />
+                    <div className="experience-heading-content">
+                      <p className="experience-dates">{dateRange}</p>
+                      <h3>{item.roleTitle}</h3>
+                      <p className="experience-organisation">{item.organization}</p>
+                      <p className="experience-location">{item.location}</p>
+                    </div>
+                  </div>
                   <ul>
                     {(item.highlights || []).map((highlight) => (
                       <li key={highlight.id}>{highlight.narrative}</li>

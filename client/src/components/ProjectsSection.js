@@ -1,6 +1,6 @@
 import SectionHeading from './SectionHeading';
 
-function ProjectsSection({ projects, loading, onLaunch }) {
+function ProjectsSection({ projects, loading, onLaunch, onRepositoryClick }) {
   return (
     <section className="projects-section" id="portfolio">
       <div className="projects-inner">
@@ -17,6 +17,7 @@ function ProjectsSection({ projects, loading, onLaunch }) {
                 key={project.id}
                 project={project}
                 onLaunch={onLaunch}
+                onRepositoryClick={onRepositoryClick}
               />
             ))}
           </div>
@@ -26,7 +27,7 @@ function ProjectsSection({ projects, loading, onLaunch }) {
   );
 }
 
-function ProjectCard({ project, onLaunch }) {
+function ProjectCard({ project, onLaunch, onRepositoryClick }) {
   const description = project.description || 'Project description not provided yet.';
   const technologies = [
     ...(project.projectTechs || []).map((entry) => entry.technology?.name),
@@ -60,7 +61,12 @@ function ProjectCard({ project, onLaunch }) {
           <span className="project-coming-soon">Live demo coming soon</span>
         )}
         {project.repositoryUrl && (
-          <a href={project.repositoryUrl} target="_blank" rel="noreferrer">
+          <a
+            href={project.repositoryUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => onRepositoryClick(project.id)}
+          >
             Repository <span aria-hidden="true">↗</span>
           </a>
         )}

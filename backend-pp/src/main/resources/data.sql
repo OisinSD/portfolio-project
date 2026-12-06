@@ -75,6 +75,24 @@ WHERE NOT EXISTS (
   WHERE lower(existing.skill_name) = lower(seeded.skill_name)
 );
 
+UPDATE skills skill
+SET logo_url = logos.logo_url
+FROM (
+  VALUES
+    ('Python', 'https://cdn.simpleicons.org/python/3776AB'),
+    ('C++', 'https://cdn.simpleicons.org/cplusplus/00599C'),
+    ('Java', 'https://cdn.simpleicons.org/openjdk/ED8B00'),
+    ('Java Spring Boot', 'https://cdn.simpleicons.org/spring/6DB33F'),
+    ('Go', 'https://cdn.simpleicons.org/go/00ADD8'),
+    ('Angular', 'https://cdn.simpleicons.org/angular/DD0031'),
+    ('React', 'https://cdn.simpleicons.org/react/61DAFB'),
+    ('Google Cloud', 'https://cdn.simpleicons.org/googlecloud/4285F4'),
+    ('Firebase', 'https://cdn.simpleicons.org/firebase/FFCA28'),
+    ('PostgreSQL', 'https://cdn.simpleicons.org/postgresql/4169E1')
+) AS logos(skill_name, logo_url)
+WHERE lower(skill.skill_name) = lower(logos.skill_name)
+  AND skill.logo_url IS NULL;
+
 INSERT INTO experiences (
   experience_key, role_title, organization, location, start_date, end_date, is_current, display_order
 )
@@ -85,6 +103,16 @@ VALUES
   ('amd', 'Sales Operations Intern · Infrastructure Team', 'AMD', 'Dublin, Ireland', '2022-09-01', '2023-09-30', false, 4),
   ('entrepreneurial-seasonal', 'Owner & Seasonal Roles', 'CD Weights · Dunnes Stores · Castleknock Hotel', 'Ireland', '2020-03-01', '2022-09-30', false, 5)
 ON CONFLICT (experience_key) DO NOTHING;
+
+UPDATE experiences experience
+SET logo_url = logos.logo_url
+FROM (
+  VALUES
+    ('google-search-sre', 'https://cdn.simpleicons.org/google/4285F4'),
+    ('amd', 'https://cdn.simpleicons.org/amd/ED1C24')
+) AS logos(experience_key, logo_url)
+WHERE experience.experience_key = logos.experience_key
+  AND experience.logo_url IS NULL;
 
 WITH seeded_highlights(experience_key, display_order, narrative) AS (
   VALUES

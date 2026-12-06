@@ -5,8 +5,8 @@ function ContactSection() {
     <section className="profile-section contact-section" id="contact">
       <SectionHeading>Contact</SectionHeading>
       <address className="contact-card">
-        <p><span>Email</span><a href="mailto:Oisin.S.myemail@gmail.com">Oisin.S.myemail@gmail.com</a></p>
-        <p><span>Mobile</span><a href="tel:+353894300000">089 430 0000</a></p>
+        <p><span>Email</span><a href="mailto:Oisin.S.Dillon@gmail.com">Oisin.S.Dillon@gmail.com</a></p>
+        <p><span>Mobile</span><a href="tel:+353894300000">089 438 8358</a></p>
       </address>
     </section>
   );

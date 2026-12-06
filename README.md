@@ -2,7 +2,7 @@
 
 [![Java CI with Gradle and PostgreSQL](https://github.com/OisinSD/proxy-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/OisinSD/proxy-portfolio/actions/workflows/ci.yml)
 
-A full-stack portfolio that dynamically presents pinned projects, launches supported demos through the Java proxy, and records project views in PostgreSQL.
+A full-stack portfolio that dynamically presents pinned projects, embeds supported live demos, and records project views in PostgreSQL.
 
 ## Stack
 
@@ -36,6 +36,7 @@ Set `ADMIN_STATS_API_KEY` before using `/api/admin/stats`. Send it as `X-Admin-K
 ### Frontend
 
 Copy `client/.env.example` to `client/.env.local` and set `REACT_APP_API_URL` to the backend origin.
+If the backend runs on port `8081` because port `8080` is occupied, use `http://localhost:8081`.
 
 ```powershell
 cd client
@@ -50,15 +51,15 @@ The frontend is available at `http://localhost:3000`.
 The React client loads its portfolio content from the backend:
 
 - `GET /api/projects` returns active project records, their descriptions, links and related project technologies/skills.
-- `GET /api/skills` returns the profile skills stored in the `skills` table.
-- `GET /api/experiences` returns experience records and their ordered highlights.
-- `POST /api/analytics/views` records project launches.
+- `GET /api/skills` returns profile skills and optional logo URLs stored in the `skills` table.
+- `GET /api/experiences` returns experience records, optional company logo URLs and ordered highlights.
+- `POST /api/analytics/views` records live-demo launches and repository clicks.
 
 On startup, `data.sql` adds the initial project, skill and experience content only when the corresponding records do not already exist. Edit the database records to update existing content; startup seeding intentionally does not overwrite your edits.
 
 ## Adding live project demos
 
-Update a project's `internal_endpoint` in PostgreSQL to a public HTTPS demo URL. Projects without live demos keep their repository URL and appear with a **Live demo coming soon** label.
+Update a project's `internal_endpoint` in PostgreSQL to a public HTTPS demo URL. The frontend loads that URL directly in a sandboxed iframe, so the demo host must permit framing. Projects without live demos keep their repository URL and appear with a **Live demo coming soon** label.
 
 The Osmium Job Tracker is initially configured with:
 

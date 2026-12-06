@@ -6,7 +6,7 @@ function ProductCard() {
 
   useEffect(() => {
     // 1. Send HTTP request to backend
-    fetch('http://localhost:8080/api/projects')
+    fetch('http://localhost:8081/api/projects')
         .then((response) => {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);

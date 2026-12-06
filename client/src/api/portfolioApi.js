@@ -33,7 +33,3 @@ export async function recordProjectView(projectId) {
     throw new Error(`Backend returned ${response.status} while recording project view`);
   }
 }
-
-export function getApiUrl() {
-  return API_URL;
-}

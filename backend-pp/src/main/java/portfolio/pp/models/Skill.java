@@ -31,6 +31,9 @@ public class Skill {
     @Column(name = "category", length = 200)
     private String category;
 
+    @Column(name = "logo_url", columnDefinition = "TEXT")
+    private String logoUrl;
+
     // 2. For ProjectSkills (The Joiner Table)
     @OneToMany(mappedBy = "skill", cascade = CascadeType.ALL)
     @JsonIgnore

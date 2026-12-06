@@ -9,7 +9,7 @@ import ProjectsSection from './components/ProjectsSection';
 import SiteNavigation from './components/SiteNavigation';
 import SkillsSection from './components/SkillsSection';
 import Starfield from './components/Starfield';
-import { fetchPortfolioContent, getApiUrl, recordProjectView } from './api/portfolioApi';
+import { fetchPortfolioContent, recordProjectView } from './api/portfolioApi';
 
 function App() {
   const [projects, setProjects] = useState([]);
@@ -53,13 +53,25 @@ function App() {
     };
   }, [selectedProject]);
 
+  const trackProjectView = (projectId, onError) => {
+    recordProjectView(projectId)
+      .then(() => {
+        setProjects((currentProjects) => currentProjects.map((project) => {
+          if (project.id !== projectId) return project;
+          const currentViewCount = project.viewCount ?? project.accessLogs?.length ?? 0;
+          return { ...project, viewCount: currentViewCount + 1 };
+        }));
+      })
+      .catch((error) => {
+        console.error('Unable to record project view.', error);
+        if (onError) onError();
+      });
+  };
+
   const launchProject = (project) => {
     setSelectedProject(project);
     setAnalyticsError(false);
-    recordProjectView(project.id).catch((error) => {
-      console.error('Unable to record project view.', error);
-      setAnalyticsError(true);
-    });
+    trackProjectView(project.id, () => setAnalyticsError(true));
   };
 
   if (backendError) {
@@ -92,12 +104,12 @@ function App() {
           projects={projects}
           loading={loading}
           onLaunch={launchProject}
+          onRepositoryClick={(projectId) => trackProjectView(projectId)}
         />
       </main>
 
       {selectedProject && (
         <DemoModal
-          apiUrl={getApiUrl()}
           project={selectedProject}
           analyticsError={analyticsError}
           onClose={() => setSelectedProject(null)}

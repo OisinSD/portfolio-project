@@ -1,4 +1,4 @@
-# Proxy Portfolio
+# Portfolio Portfolio 
 
 [![Java CI with Gradle and PostgreSQL](https://github.com/OisinSD/proxy-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/OisinSD/proxy-portfolio/actions/workflows/ci.yml)
 

@@ -4,6 +4,9 @@
 
 A full-stack portfolio that dynamically presents pinned projects, embeds supported live demos, and records project views in PostgreSQL.
 
+### Preview 
+* [Portfolio](https://portfolio-e4245.web.app/)
+
 ## Stack
 
 - React 19 frontend
